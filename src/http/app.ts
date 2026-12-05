@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import cors from "cors";
 import express, { type ErrorRequestHandler, type Request, type Response, type NextFunction } from "express";
@@ -15,6 +16,7 @@ export interface CreateAppOptions {
   visualService?: VisualService;
   pptxService?: PptxService;
   publicBaseUrl?: string;
+  apiKey?: string;
 }
 
 const pptxContentType = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
@@ -43,7 +45,21 @@ export function createApp(options: CreateAppOptions = {}): express.Express {
   const visualService = options.visualService ?? new VisualService({ templateService });
   const pptxService = options.pptxService ?? new PptxService({ templateService, visualService });
   const app = express();
+  app.set("trust proxy", 1);
   app.use(cors());
+
+  const configuredKey = (options.apiKey ?? process.env.SLIDECRAFT_API_KEY ?? "").trim();
+  if (configuredKey) {
+    const expectedDigest = createHash("sha256").update(configuredKey).digest();
+    app.use(["/mcp", "/api"], (req, res, next) => {
+      const token = /^Bearer ([^\s]+)$/i.exec(req.get("authorization") ?? "")?.[1];
+      if (token && timingSafeEqual(createHash("sha256").update(token).digest(), expectedDigest)) {
+        next();
+        return;
+      }
+      res.set("WWW-Authenticate", "Bearer").status(401).json({ error: "unauthorized" });
+    });
+  }
   app.use(express.json({ limit: "4mb" }));
 
   function resolveBaseUrl(req: Request) {

@@ -39,10 +39,11 @@ npm run dev
 | `OPENAI_API_KEY` | 无 | 可选：配置后支持 `preferAiImage: true` 生成 AI 配图 |
 | `ENABLE_WEB_TEMPLATE_SEARCH` | `false` | 可选：设为 `true` 允许联网检索公开模板仓库 |
 
-## 接入 ChatGPT
+## 接入 ChatGPT 与一键云端部署
 
 详细图文步骤见：
-- [ChatGPT 接入指南（Apps SDK / MCP & Custom GPT Actions）](docs/chatgpt-setup.md)
+- [一键云端部署指南（Render / Railway / Fly.io / Docker → 永久绑定 ChatGPT）](docs/cloud-deploy.md)
+- [本地调试接入指南（Apps SDK / MCP & Custom GPT Actions）](docs/chatgpt-setup.md)
 - [Custom GPT 系统提示词模板](docs/custom-gpt-instructions.md)
 
 ## 开发与测试

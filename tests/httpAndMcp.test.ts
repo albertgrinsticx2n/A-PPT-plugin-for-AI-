@@ -3,7 +3,7 @@ import { rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import request from "supertest";
-import { afterAll, expect, it } from "vitest";
+import { afterAll, expect, it, vi } from "vitest";
 import { createApp } from "../src/http/app.js";
 import { PptxService } from "../src/services/pptxService.js";
 import { TemplateService } from "../src/services/templateService.js";
@@ -14,12 +14,52 @@ const templateService = new TemplateService();
 const visualService = new VisualService({ templateService, outputDir: path.join(tempDir, "visuals") });
 const pptxService = new PptxService({ templateService, visualService, outputDir: path.join(tempDir, "decks") });
 const publicBaseUrl = "http://localhost:3333";
-const api = request(createApp({ templateService, visualService, pptxService, publicBaseUrl }));
+const appServices = { templateService, visualService, pptxService };
+const api = request(createApp({ ...appServices, publicBaseUrl, apiKey: "" }));
 const query = "\u79d1\u6280 \u53d1\u5e03\u4f1a";
 const widgetUri = "ui://widget/slide-studio.html";
 const pptxType = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
 
 afterAll(() => rm(tempDir, { recursive: true, force: true }));
+
+it("uses the forwarded HTTPS protocol for OpenAPI discovery", async () => {
+  vi.stubEnv("PUBLIC_BASE_URL", undefined);
+  try {
+    const { body } = await request(createApp(appServices)).get("/openapi.json")
+      .set("Host", "slidecraft.onrender.com")
+      .set("X-Forwarded-Proto", "https")
+      .expect(200);
+    expect(body.servers[0].url).toBe("https://slidecraft.onrender.com");
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
+
+it("requires a valid Bearer token for API and MCP requests while keeping health public", async () => {
+  const protectedApi = request(createApp({ ...appServices, apiKey: "secret-token" }));
+  await protectedApi.get("/health").expect(200);
+
+  const search = () => protectedApi.post("/api/templates/search").send({ query });
+  const mcp = () => protectedApi.post("/mcp")
+    .set("Accept", "application/json, text/event-stream")
+    .send({
+      jsonrpc: "2.0", id: 1, method: "initialize",
+      params: {
+        protocolVersion: "2025-03-26", capabilities: {},
+        clientInfo: { name: "integration-test", version: "1.0.0" },
+      },
+    });
+
+  for (const makeRequest of [search, mcp]) {
+    await makeRequest().expect(401, { error: "unauthorized" });
+    await makeRequest().set("Authorization", "Bearer invalid-token").expect(401, { error: "unauthorized" });
+  }
+  const auth = "Bearer secret-token";
+  const { body: searchBody } = await search().set("Authorization", auth).expect(200);
+  expect(searchBody).toMatchObject({ mode: "templates", query });
+  const { body: mcpBody } = await mcp().set("Authorization", auth).expect(200);
+  expect(mcpBody.result.serverInfo.name).toBe("slidecraft-chatgpt-plugin");
+});
 
 it("serves health, discovery, the OpenAPI operations, and the Studio", async () => {
   await api.get("/health").expect(200, {
