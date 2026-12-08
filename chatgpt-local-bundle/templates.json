@@ -1,0 +1,466 @@
+[
+  {
+    "id": "exec-midnight",
+    "name": "Executive Midnight",
+    "nameZh": "深蓝商务汇报",
+    "category": "business",
+    "tone": "formal",
+    "aspectRatio": "16:9",
+    "description": "A midnight navy boardroom theme with structured scorecards and restrained brass accents.",
+    "descriptionZh": "午夜蓝搭配克制的黄铜色强调线，适合董事会汇报、经营复盘与年度战略。",
+    "tags": [
+      "board meeting",
+      "executive summary",
+      "strategy",
+      "quarterly review",
+      "董事会",
+      "商务汇报",
+      "经营复盘",
+      "年度战略"
+    ],
+    "palette": {
+      "primary": "#7398D9",
+      "secondary": "#304C76",
+      "accent": "#E7BE76",
+      "background": "#101C30",
+      "surface": "#1B2D48",
+      "text": "#F4F7FF",
+      "mutedText": "#B0BFDA"
+    },
+    "typography": {
+      "titleFont": "Aptos Display",
+      "bodyFont": "Aptos",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "agenda",
+      "big-stat",
+      "comparison",
+      "closing"
+    ],
+    "sampleOutline": [
+      "Executive summary",
+      "Quarterly scorecard",
+      "Strategic risks",
+      "Decisions requested"
+    ]
+  },
+  {
+    "id": "silicon-keynote",
+    "name": "Silicon Keynote",
+    "nameZh": "科技产品发布会",
+    "category": "tech",
+    "tone": "modern",
+    "aspectRatio": "16:9",
+    "description": "A cinematic technology keynote with luminous blue gradients and room for full-bleed product reveals.",
+    "descriptionZh": "电光蓝渐变与大幅画面突出产品亮相、技术亮点和现场演示。",
+    "tags": [
+      "technology",
+      "product launch",
+      "keynote",
+      "demo",
+      "科技",
+      "发布会",
+      "产品发布",
+      "现场演示"
+    ],
+    "palette": {
+      "primary": "#718AFF",
+      "secondary": "#3142AA",
+      "accent": "#73F1FA",
+      "background": "#0C1028",
+      "surface": "#191F49",
+      "text": "#F7F8FF",
+      "mutedText": "#B6C0E6"
+    },
+    "typography": {
+      "titleFont": "Bahnschrift",
+      "bodyFont": "Segoe UI",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "visual-showcase",
+      "big-stat",
+      "timeline",
+      "closing"
+    ],
+    "sampleOutline": [
+      "Opening reveal",
+      "What changed",
+      "Live demo",
+      "Availability"
+    ]
+  },
+  {
+    "id": "nordic-minimal",
+    "name": "Nordic Minimal",
+    "nameZh": "极简留白风",
+    "category": "minimal",
+    "tone": "minimal",
+    "aspectRatio": "16:9",
+    "description": "An airy, understated design for a minimal pitch, portfolio review or studio introduction.",
+    "descriptionZh": "暖白底色与纤细分隔线留出呼吸感，适合极简提案、作品集与设计评审。",
+    "tags": [
+      "minimal pitch",
+      "white space",
+      "portfolio",
+      "clean",
+      "极简",
+      "留白",
+      "提案",
+      "作品集"
+    ],
+    "palette": {
+      "primary": "#38564F",
+      "secondary": "#9BAEA1",
+      "accent": "#AA6144",
+      "background": "#F7F6F0",
+      "surface": "#E9EDE7",
+      "text": "#232F2A",
+      "mutedText": "#52665C"
+    },
+    "typography": {
+      "titleFont": "Century Gothic",
+      "bodyFont": "Aptos",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "two-column",
+      "visual-showcase",
+      "closing"
+    ],
+    "sampleOutline": [
+      "Premise",
+      "Selected work",
+      "Design principles",
+      "Next step"
+    ]
+  },
+  {
+    "id": "data-pulse",
+    "name": "Data Pulse",
+    "nameZh": "数据分析与增长报告",
+    "category": "data",
+    "tone": "modern",
+    "aspectRatio": "16:9",
+    "description": "A data report built around growth metrics, analytical comparisons and dense but readable charts.",
+    "descriptionZh": "以指标卡、趋势图和分组对比呈现业务增长、漏斗分析和实验结果。",
+    "tags": [
+      "data report",
+      "analytics",
+      "growth",
+      "dashboard",
+      "数据分析",
+      "增长报告",
+      "指标",
+      "实验结果"
+    ],
+    "palette": {
+      "primary": "#176B8B",
+      "secondary": "#3D849B",
+      "accent": "#D6642B",
+      "background": "#EDF6FA",
+      "surface": "#D9EAF2",
+      "text": "#122D42",
+      "mutedText": "#486476"
+    },
+    "typography": {
+      "titleFont": "Aptos Display",
+      "bodyFont": "Segoe UI",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "big-stat",
+      "comparison",
+      "two-column",
+      "timeline"
+    ],
+    "sampleOutline": [
+      "Headline metrics",
+      "Trend analysis",
+      "Segment breakdown",
+      "Actions"
+    ]
+  },
+  {
+    "id": "academic-slate",
+    "name": "Academic Slate",
+    "nameZh": "学术答辩与论文报告",
+    "category": "academic",
+    "tone": "formal",
+    "aspectRatio": "16:9",
+    "description": "A slate-and-paper thesis defense theme with serif titles and space for methods, evidence and citations.",
+    "descriptionZh": "石板蓝与纸白构成稳重的学术答辩版式，便于讲解研究方法、实验结果与文献。",
+    "tags": [
+      "thesis defense",
+      "research",
+      "methodology",
+      "conference",
+      "学术答辩",
+      "论文报告",
+      "研究方法",
+      "文献"
+    ],
+    "palette": {
+      "primary": "#374C6A",
+      "secondary": "#74839A",
+      "accent": "#865142",
+      "background": "#FBFAF7",
+      "surface": "#E9EDF2",
+      "text": "#202839",
+      "mutedText": "#526077"
+    },
+    "typography": {
+      "titleFont": "Cambria",
+      "bodyFont": "Aptos",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "agenda",
+      "content",
+      "two-column",
+      "comparison",
+      "closing"
+    ],
+    "sampleOutline": [
+      "Research question",
+      "Related work",
+      "Methodology",
+      "Results and limitations"
+    ]
+  },
+  {
+    "id": "editorial-warm",
+    "name": "Editorial Warm",
+    "nameZh": "杂志叙事与品牌提案",
+    "category": "editorial",
+    "tone": "warm",
+    "aspectRatio": "16:9",
+    "description": "Magazine-inspired storytelling with oversized serif headlines, warm terracotta and asymmetric imagery.",
+    "descriptionZh": "暖陶色、醒目的衬线标题与不对称图文，适合品牌提案和杂志式叙事。",
+    "tags": [
+      "brand story",
+      "magazine",
+      "campaign",
+      "art direction",
+      "品牌提案",
+      "杂志叙事",
+      "营销方案",
+      "视觉叙事"
+    ],
+    "palette": {
+      "primary": "#843E33",
+      "secondary": "#CB8F73",
+      "accent": "#AC5D27",
+      "background": "#FFF2E5",
+      "surface": "#F3DACC",
+      "text": "#452721",
+      "mutedText": "#715047"
+    },
+    "typography": {
+      "titleFont": "Georgia",
+      "bodyFont": "Aptos",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "visual-showcase",
+      "two-column",
+      "closing"
+    ],
+    "sampleOutline": [
+      "Brand narrative",
+      "Audience insight",
+      "Creative direction",
+      "Campaign rollout"
+    ]
+  },
+  {
+    "id": "startup-pitch",
+    "name": "Startup Pitch",
+    "nameZh": "融资路演BP",
+    "category": "business",
+    "tone": "bold",
+    "aspectRatio": "16:9",
+    "description": "A high-energy investor pitch deck that foregrounds traction, market opportunity and the fundraising ask.",
+    "descriptionZh": "高对比路演设计，把融资诉求、市场机会、商业模式和增长证据放在显眼位置。",
+    "tags": [
+      "pitch deck",
+      "fundraising",
+      "investment",
+      "BP",
+      "融资",
+      "路演",
+      "商业计划书",
+      "投资人"
+    ],
+    "palette": {
+      "primary": "#582BB4",
+      "secondary": "#8964D9",
+      "accent": "#FFB540",
+      "background": "#F4EDFF",
+      "surface": "#E6D8FC",
+      "text": "#271448",
+      "mutedText": "#5B4778"
+    },
+    "typography": {
+      "titleFont": "Arial Black",
+      "bodyFont": "Aptos",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "big-stat",
+      "comparison",
+      "timeline",
+      "closing"
+    ],
+    "sampleOutline": [
+      "Problem and solution",
+      "Market opportunity",
+      "Traction",
+      "Fundraising ask"
+    ]
+  },
+  {
+    "id": "cyber-neon",
+    "name": "Cyber Neon",
+    "nameZh": "AI前沿与黑客松",
+    "category": "tech",
+    "tone": "bold",
+    "aspectRatio": "16:9",
+    "description": "A terminal-inspired theme for AI research demos and hackathons, with electric green traces on charcoal.",
+    "descriptionZh": "炭黑、荧光绿与网格线呼应终端界面，适合黑客松、AI前沿分享与工程演示。",
+    "tags": [
+      "AI",
+      "hackathon",
+      "developer demo",
+      "architecture",
+      "人工智能",
+      "黑客松",
+      "工程演示",
+      "系统架构"
+    ],
+    "palette": {
+      "primary": "#88F3A0",
+      "secondary": "#277253",
+      "accent": "#CDB3FF",
+      "background": "#101915",
+      "surface": "#1A2B23",
+      "text": "#ECFFF1",
+      "mutedText": "#A4C4B3"
+    },
+    "typography": {
+      "titleFont": "Consolas",
+      "bodyFont": "Segoe UI",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "visual-showcase",
+      "two-column",
+      "comparison"
+    ],
+    "sampleOutline": [
+      "Challenge",
+      "System architecture",
+      "Prototype demo",
+      "Benchmark"
+    ]
+  },
+  {
+    "id": "guochao-ink",
+    "name": "Ink & Vermilion",
+    "nameZh": "新中式水墨国潮",
+    "category": "creative",
+    "tone": "warm",
+    "aspectRatio": "16:9",
+    "description": "Ink washes, rice-paper tones and a vermilion seal for heritage, exhibitions and cultural storytelling.",
+    "descriptionZh": "宣纸底色、远山墨韵与朱砂印章，适合文化展览、非遗介绍与国潮品牌故事。",
+    "tags": [
+      "heritage",
+      "ink",
+      "exhibition",
+      "culture",
+      "新中式",
+      "水墨",
+      "国潮",
+      "非遗"
+    ],
+    "palette": {
+      "primary": "#3B4843",
+      "secondary": "#859288",
+      "accent": "#AC3832",
+      "background": "#F6EFE0",
+      "surface": "#EAE2D2",
+      "text": "#282824",
+      "mutedText": "#5C6357"
+    },
+    "typography": {
+      "titleFont": "SimSun",
+      "bodyFont": "Microsoft YaHei",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "visual-showcase",
+      "timeline",
+      "closing"
+    ],
+    "sampleOutline": [
+      "Origin story",
+      "Craft and materials",
+      "Contemporary interpretation",
+      "Exhibition plan"
+    ]
+  },
+  {
+    "id": "eco-botanical",
+    "name": "Eco Botanical",
+    "nameZh": "ESG与可持续发展",
+    "category": "product",
+    "tone": "warm",
+    "aspectRatio": "16:9",
+    "description": "Botanical shapes and muted greens frame sustainability targets, circular products and ESG impact.",
+    "descriptionZh": "以植物曲线与柔和绿调呈现可持续产品、减排目标、循环设计和ESG影响。",
+    "tags": [
+      "ESG",
+      "sustainability",
+      "climate",
+      "circular economy",
+      "可持续发展",
+      "减排",
+      "循环经济",
+      "碳中和"
+    ],
+    "palette": {
+      "primary": "#31654D",
+      "secondary": "#76A27A",
+      "accent": "#956622",
+      "background": "#F1F5E5",
+      "surface": "#DCE9D3",
+      "text": "#243D30",
+      "mutedText": "#4D6956"
+    },
+    "typography": {
+      "titleFont": "Georgia",
+      "bodyFont": "Aptos",
+      "monoFont": "Consolas"
+    },
+    "recommendedLayouts": [
+      "cover",
+      "big-stat",
+      "timeline",
+      "visual-showcase"
+    ],
+    "sampleOutline": [
+      "Impact baseline",
+      "Circular product strategy",
+      "Targets and milestones",
+      "Measured outcomes"
+    ]
+  }
+]

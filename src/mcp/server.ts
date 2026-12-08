@@ -1,3 +1,6 @@
+import { writeFile } from "node:fs/promises";
+import path from "node:path";
+import { toUSVString } from "node:util";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { GeneratedPresentation, PptxService } from "../services/pptxService.js";
@@ -15,22 +18,31 @@ export interface SlideCraftDependencies {
   templateService: TemplateService;
   visualService: VisualService;
   pptxService: PptxService;
-  publicBaseUrl: string;
+  mode?: "http" | "local";
+  publicBaseUrl?: string;
+}
+
+function visualMetadata(visual: GeneratedVisual, palette: TemplatePalette | undefined) {
+  const { id, kind, title, templateId, width, height, provider, svgFilename, pngFilename, createdAt } = visual;
+  return { id, kind, title, templateId, width, height, provider, svgFilename, pngFilename, palette, createdAt };
 }
 
 export function formatVisualPayload(visual: GeneratedVisual, palette: TemplatePalette | undefined, publicBaseUrl: string) {
   const base = publicBaseUrl.replace(/\/+$/, "");
-  const { id, kind, title, templateId, width, height, provider, svgFilename, pngFilename, createdAt } = visual;
   return {
-    id, kind, title, templateId, width, height, provider, svgFilename, pngFilename, palette, createdAt,
-    svgUrl: `${base}/visuals/${svgFilename}`,
-    pngUrl: `${base}/visuals/${pngFilename}`,
+    ...visualMetadata(visual, palette),
+    svgUrl: `${base}/visuals/${visual.svgFilename}`,
+    pngUrl: `${base}/visuals/${visual.pngFilename}`,
   };
+}
+
+function presentationMetadata(deck: GeneratedPresentation) {
+  const { id, title, subtitle, author, templateId, templateName, templateNameZh, palette, slideCount, filename } = deck;
+  return { id, title, subtitle, author, templateId, templateName, templateNameZh, palette, slideCount, filename };
 }
 
 export function formatPresentationPayload(deck: GeneratedPresentation, publicBaseUrl: string) {
   const base = publicBaseUrl.replace(/\/+$/, "");
-  const { id, title, subtitle, author, templateId, templateName, templateNameZh, palette, slideCount, filename, createdAt } = deck;
   const visuals = new Map(deck.visuals.map(visual => [visual.id, visual]));
   const slides = deck.slides.map(slide => {
     const visual = slide.visualId ? visuals.get(slide.visualId) : undefined;
@@ -43,10 +55,29 @@ export function formatPresentationPayload(deck: GeneratedPresentation, publicBas
     };
   });
   return {
-    id, title, subtitle, author, templateId, templateName, templateNameZh, palette, slideCount, filename, slides, createdAt,
-    downloadUrl: `${base}/downloads/${filename}`,
-    previewUrl: `${base}/preview/${id}`,
+    ...presentationMetadata(deck), slides, createdAt: deck.createdAt,
+    downloadUrl: `${base}/downloads/${deck.filename}`,
+    previewUrl: `${base}/preview/${deck.id}`,
   };
+}
+
+function formatLocalPresentation(deck: GeneratedPresentation) {
+  return { ...presentationMetadata(deck), slides: deck.slides, createdAt: deck.createdAt, filePath: deck.filePath };
+}
+
+export async function writeOfflinePreviewHtml(deck: GeneratedPresentation): Promise<string> {
+  const visuals = new Map(deck.visuals.map(visual => [visual.id, visual]));
+  const slides = deck.slides.map(slide => {
+    const visual = slide.visualId ? visuals.get(slide.visualId) : undefined;
+    return visual ? {
+      ...slide,
+      visualSvgUrl: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(toUSVString(visual.svg))}`,
+    } : slide;
+  });
+  const previewFilePath = path.join(path.dirname(deck.filePath), `${deck.id}-preview.html`);
+  const presentation = { ...presentationMetadata(deck), slides, createdAt: deck.createdAt };
+  await writeFile(previewFilePath, renderSlideStudioHtml({ mode: "presentation", presentation }), "utf8");
+  return previewFilePath;
 }
 
 const widgetMeta = {
@@ -57,7 +88,7 @@ const widgetMeta = {
 const textContent = (text: string) => [{ type: "text" as const, text }];
 
 export function createSlideCraftMcpServer(deps: SlideCraftDependencies): McpServer {
-  const { templateService, visualService, pptxService, publicBaseUrl } = deps;
+  const { templateService, visualService, pptxService, mode = "http", publicBaseUrl = "http://localhost:3333" } = deps;
   const server = new McpServer({ name: "slidecraft-chatgpt-plugin", version: "1.0.0" });
 
   server.registerResource("slide-studio-widget", SLIDE_STUDIO_RESOURCE_URI, {
@@ -97,17 +128,24 @@ export function createSlideCraftMcpServer(deps: SlideCraftDependencies): McpServ
   });
 
   server.registerTool("generate_slide_visual", {
-    description: "Generate a slide visual and return its PNG and SVG links.",
+    description: mode === "local"
+      ? "Generate a slide visual and return its PNG and SVG file paths."
+      : "Generate a slide visual and return its PNG and SVG links.",
     inputSchema: generateVisualInputSchema.shape, _meta: widgetMeta,
   }, async input => {
     const visual = await visualService.generateVisual(input);
     const templatePalette = templateService.getTemplateById(visual.templateId)?.palette;
     const palette = templatePalette && { ...templatePalette, ...input.paletteOverride };
+    const { pngPath, svgPath, svg } = visual;
+    const summary = `Generated "${visual.title}" (${visual.kind}).`;
+    const payload = mode === "local"
+      ? { ...visualMetadata(visual, palette), pngPath, svgPath }
+      : formatVisualPayload(visual, palette, publicBaseUrl);
     return {
-      content: textContent(`Generated "${visual.title}" (${visual.kind}).`),
+      content: textContent(mode === "local" ? `${summary}\nPNG: ${pngPath}\nSVG: ${svgPath}` : summary),
       structuredContent: {
         mode: "visual",
-        visual: { ...formatVisualPayload(visual, palette, publicBaseUrl), svg: visual.svg },
+        visual: { ...payload, svg },
       },
     };
   });
@@ -116,7 +154,16 @@ export function createSlideCraftMcpServer(deps: SlideCraftDependencies): McpServ
     description: "Create a PowerPoint deck from slide specifications.",
     inputSchema: createPresentationInputSchema.shape, _meta: widgetMeta,
   }, async input => {
-    const presentation = formatPresentationPayload(await pptxService.createPresentation(input), publicBaseUrl);
+    const deck = await pptxService.createPresentation(input);
+    if (mode === "local") {
+      const previewFilePath = await writeOfflinePreviewHtml(deck);
+      const presentation = { ...formatLocalPresentation(deck), previewFilePath };
+      return {
+        content: textContent(`Created "${deck.title}" with ${deck.slideCount} slides.\nPowerPoint file: ${deck.filePath}\nOffline HTML preview: ${previewFilePath}`),
+        structuredContent: { mode: "presentation", presentation },
+      };
+    }
+    const presentation = formatPresentationPayload(deck, publicBaseUrl);
     return {
       content: textContent(`Created "${presentation.title}" with ${presentation.slideCount} slides.\n[Download PPTX](${presentation.downloadUrl}) · [Preview slides](${presentation.previewUrl})`),
       structuredContent: { mode: "presentation", presentation },
@@ -124,12 +171,16 @@ export function createSlideCraftMcpServer(deps: SlideCraftDependencies): McpServ
   });
 
   server.registerTool("get_presentation_status", {
-    description: "Get metadata and links for a generated PowerPoint deck.",
+    description: mode === "local"
+      ? "Get metadata and the file path for a generated PowerPoint deck."
+      : "Get metadata and links for a generated PowerPoint deck.",
     inputSchema: { presentationId: z.string() }, _meta: widgetMeta,
   }, async ({ presentationId }) => {
     const deck = pptxService.getPresentationById(presentationId);
     if (!deck) return { content: textContent(`Presentation "${presentationId}" was not found.`), isError: true };
-    const presentation = formatPresentationPayload(deck, publicBaseUrl);
+    const presentation = mode === "local"
+      ? formatLocalPresentation(deck)
+      : formatPresentationPayload(deck, publicBaseUrl);
     return {
       content: textContent(`"${presentation.title}" is ready with ${presentation.slideCount} slides.`),
       structuredContent: { mode: "presentation", presentation },

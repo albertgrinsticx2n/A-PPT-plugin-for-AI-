@@ -1,6 +1,8 @@
 node_modules/
 dist/
 data/generated/
+__pycache__/
+*.pyc
 *.pptx
 *.log
 .env

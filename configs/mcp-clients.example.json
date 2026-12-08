@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "slidecraft": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/A-PPT-plugin-for-AI-/dist/mcp/stdio.js"
+      ],
+      "env": {
+        "SLIDECRAFT_OUTPUT_DIR": "/ABSOLUTE/PATH/TO/SlideCraft-Output"
+      }
+    }
+  }
+}

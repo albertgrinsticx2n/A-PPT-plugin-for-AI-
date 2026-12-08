@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "description": "ChatGPT App (MCP + Apps SDK) and Custom GPT Actions plugin for AI PPT template search, slide visual generation, and PPTX deck creation.",
   "type": "module",
+  "bin": { "slidecraft-mcp": "./dist/mcp/stdio.js" },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "build": "tsc --noEmit",
+    "export:bundle": "tsx scripts/export-templates.ts",
     "build:prod": "tsc -p tsconfig.build.json",
     "start:prod": "node dist/index.js",
+    "start:stdio": "node dist/mcp/stdio.js",
+    "dev:stdio": "tsx src/mcp/stdio.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
